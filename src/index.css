@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 166 100% 15%;
+    /* Emerald 900 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 166 100% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 166 100% 15%;
+
+    --primary: 158 64% 52%;
+    /* Emerald 500/600ish */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 93% 47%;
+    /* Amber 500 (Gold) */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 166 30% 95%;
+    --muted-foreground: 166 40% 40%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 166 100% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 166 20% 90%;
+    --input: 166 20% 90%;
+    --ring: 158 64% 52%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 224 71% 4%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 158 64% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 93% 47%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --ring: 158 64% 52%;
+  }
+  .dark.theme-sapphire {
+    --primary: 217 91% 60%; /* Blue 500 */
+    --secondary: 199 89% 48%; /* Cyan 500 */
+    --ring: 217 91% 60%;
+  }
+
+  .dark.theme-amethyst {
+    --primary: 271 81% 56%; /* Purple 500 */
+    --secondary: 330 81% 60%; /* Pink 500 */
+    --ring: 271 81% 56%;
+  }
+}
+
+/* Custom Scrollbar for Premium Feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}

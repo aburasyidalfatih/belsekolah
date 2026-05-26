@@ -55,19 +55,19 @@ export function ScheduleEditor() {
                 }}
             />
 
-            <div className="flex-1 bg-card rounded-xl border shadow-sm flex flex-col overflow-hidden">
-                <div className="p-6 border-b bg-muted/5 flex items-center justify-between">
+            <div className="flex-1 bg-slate-900/40 backdrop-blur-xl rounded-[2rem] border border-white/5 shadow-xl flex flex-col overflow-hidden relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div className="p-5 border-b border-white/5 bg-black/20 flex items-center justify-between">
                     <div>
-                        <h2 className="text-xl font-bold">{activeSchedule.name}</h2>
-                        <p className="text-sm text-muted-foreground flex items-center gap-2 mt-1">
-                            <span className="w-2 h-2 bg-green-500 rounded-full" />
+                        <h2 className="text-xl font-bold text-white">{activeSchedule.name}</h2>
+                        <p className="text-sm text-slate-400 flex items-center gap-2 mt-1">
+                            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_#22c55e]" />
                             {activeSchedule.type === 'regular' ? 'Jadwal Harian' : 'Jadwal Khusus'} • {activeSchedule.items.length} Kegiatan
                         </p>
                     </div>
                     <div className="flex gap-2">
                         <button 
                             onClick={() => toast.success('Disimpan secara otomatis!')}
-                            className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
+                            className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/10"
                         >
                             <Save className="h-4 w-4" />
                             Simpan
@@ -75,7 +75,7 @@ export function ScheduleEditor() {
                         <button 
                             onClick={handleDeleteSchedule}
                             title="Hapus Jadwal"
-                            className="flex items-center gap-2 px-3 py-2 border rounded-lg text-destructive hover:bg-destructive/10 transition-colors"
+                            className="flex items-center gap-2 px-3.5 py-2 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 hover:bg-red-500/20 transition-all"
                         >
                             <Trash className="h-4 w-4" />
                         </button>

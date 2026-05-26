@@ -13,6 +13,9 @@ export function TvDashboard() {
     const { settings } = useSettingsStore()
     const stats = getTodayStats()
 
+    const marqueeText = settings.runningText || "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat Datang di SchoolPro TV."
+    const marqueeDuration = Math.max(15, Math.round(marqueeText.length * 0.18))
+
     const todayString = new Date().toISOString().split('T')[0]
     const presentTeachers = (attendance || [])
         .filter(r => r.date === todayString && r.status === 'present')
@@ -135,11 +138,14 @@ export function TvDashboard() {
             {/* Running Text */}
             <div className="bg-primary/20 p-0 rounded-xl border-y border-primary/30 relative overflow-hidden shrink-0 shadow-lg z-10">
                 <div className="bg-primary/10 absolute inset-0 z-0" />
-                <div className="animate-marquee whitespace-nowrap text-amber-200 text-lg font-medium flex items-center gap-8 py-2.5 relative z-10">
+                <div 
+                    style={{ animationDuration: `${marqueeDuration}s` }}
+                    className="animate-marquee whitespace-nowrap text-amber-200 text-lg font-medium flex items-center gap-8 py-2.5 relative z-10"
+                >
                     <span className="text-2xl">📢</span>
-                    <span>{settings.runningText}</span>
+                    <span>{marqueeText}</span>
                     <span className="text-primary/50 mx-4">•</span>
-                    <span>Selamat Datang di SchoolPro TV</span>
+                    <span>Selamat Datang di {settings.schoolName || 'SchoolPro TV'}</span>
                 </div>
             </div>
 
@@ -175,7 +181,7 @@ export function TvDashboard() {
                                     "rounded-xl p-4 border flex flex-col gap-2 relative overflow-hidden group transition-all duration-300 hover:scale-[1.02]",
                                     lesson
                                         ? "bg-gradient-to-br from-primary/20 to-slate-900 border-primary/40 shadow-lg"
-                                        : "bg-white/5 border-transparent opacity-50 grayscale"
+                                        : "bg-black/10 border-dashed border-white/10 hover:border-white/20 transition-colors"
                                 )}>
                                     <div className="flex justify-between items-start">
                                         <span className="text-3xl font-bold text-white/90 font-mono tracking-tighter">{cls}</span>
@@ -190,7 +196,10 @@ export function TvDashboard() {
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="mt-auto text-sm text-white/30 italic font-medium">Istirahat</div>
+                                        <div className="mt-auto flex items-center justify-between">
+                                            <span className="text-xs text-slate-500 uppercase tracking-widest font-semibold">Istirahat</span>
+                                            <span className="text-lg opacity-25">☕</span>
+                                        </div>
                                     )}
                                 </div>
                             )
@@ -204,7 +213,10 @@ export function TvDashboard() {
                                 <Users className="h-4 w-4 text-primary" /> Guru & Staff Hadir
                             </div>
                             <div className="flex-1 overflow-hidden relative flex items-center h-full z-10">
-                                <div className="animate-marquee whitespace-nowrap text-slate-200 text-lg font-medium flex items-center gap-10 absolute">
+                                <div 
+                                    style={{ animationDuration: `${Math.max(12, Math.round(presentTeachers.length * 4.5))}s` }}
+                                    className="animate-marquee whitespace-nowrap text-slate-200 text-lg font-medium flex items-center gap-10 absolute"
+                                >
                                     {presentTeachers.length > 0 ? presentTeachers.map((t, i) => (
                                         <div key={i} className="flex items-center gap-2.5">
                                             <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(var(--primary),0.8)]"></span>
@@ -231,7 +243,9 @@ export function TvDashboard() {
                         </div>
                         <div className="flex flex-col z-10 min-w-0">
                             <h3 className="text-xs font-bold text-primary uppercase tracking-wider mb-0.5">Guru Piket Hari Ini</h3>
-                            <div className="text-sm font-bold text-white truncate">Pak Budi & Usth. Siti</div>
+                            <div className="text-sm font-bold text-white truncate" title={settings.piketTeachers || 'Belum Diatur'}>
+                                {settings.piketTeachers || 'Belum Diatur'}
+                            </div>
                         </div>
                     </div>
 
@@ -283,8 +297,8 @@ export function TvDashboard() {
 
                         <div className="w-full bg-white/5 rounded-lg p-2 text-left mt-auto shrink-0">
                             <div className="text-[9px] text-slate-500 uppercase font-bold mb-0.5">Transfer Bank</div>
-                            <div className="font-mono text-primary text-sm 2xl:text-base font-bold truncate">7123-4567-8901</div>
-                            <div className="text-[9px] 2xl:text-[10px] text-white truncate">BSI a.n SchoolPro Academy</div>
+                            <div className="font-mono text-primary text-sm 2xl:text-base font-bold truncate">{settings.bankAccount || '-'}</div>
+                            <div className="text-[9px] 2xl:text-[10px] text-white truncate">{settings.bankName || '-'}</div>
                         </div>
                     </div>
 

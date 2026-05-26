@@ -10,7 +10,10 @@ const DEFAULT_SETTINGS: AppSettings = {
     schoolName: 'SchoolPro TV',
     schoolAddress: 'Jl. Pendidikan No. 1, Kota Pelajar',
     runningText: "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat Datang di SchoolPro TV.",
-    activeDays: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday']
+    activeDays: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+    piketTeachers: 'Pak Budi & Usth. Siti',
+    bankAccount: '7123-4567-8901',
+    bankName: 'BSI a.n SchoolPro Academy'
 }
 
 interface SettingsState {

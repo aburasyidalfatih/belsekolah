@@ -56,4 +56,7 @@ export interface AppSettings {
     schoolAddress: string
     runningText: string
     activeDays: string[] // 'Monday', 'Tuesday', etc.
+    piketTeachers: string
+    bankAccount: string
+    bankName: string
 }

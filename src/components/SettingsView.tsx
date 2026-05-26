@@ -124,6 +124,38 @@ export function SettingsView() {
                                             className="px-4 py-3 bg-black/20 border border-white/10 rounded-xl focus:ring-2 ring-primary/50 outline-none text-slate-200 font-medium h-24 transition-all focus:bg-black/40 resize-none"
                                         />
                                     </div>
+                                    <div className="grid gap-2">
+                                        <label className="text-sm font-bold text-slate-300">Guru Piket Hari Ini (TV Display)</label>
+                                        <input
+                                            type="text"
+                                            value={settings.piketTeachers || ''}
+                                            onChange={(e) => updateSettings({ piketTeachers: e.target.value })}
+                                            className="px-4 py-3 bg-black/20 border border-white/10 rounded-xl focus:ring-2 ring-primary/50 outline-none text-slate-200 font-medium transition-all focus:bg-black/40"
+                                            placeholder="Contoh: Pak Budi & Usth. Siti"
+                                        />
+                                    </div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div className="grid gap-2">
+                                            <label className="text-sm font-bold text-slate-300">Nomor Rekening Infaq (TV Display)</label>
+                                            <input
+                                                type="text"
+                                                value={settings.bankAccount || ''}
+                                                onChange={(e) => updateSettings({ bankAccount: e.target.value })}
+                                                className="px-4 py-3 bg-black/20 border border-white/10 rounded-xl focus:ring-2 ring-primary/50 outline-none text-slate-200 font-medium transition-all focus:bg-black/40"
+                                                placeholder="Contoh: 7123-4567-8901"
+                                            />
+                                        </div>
+                                        <div className="grid gap-2">
+                                            <label className="text-sm font-bold text-slate-300">Bank & Atas Nama (TV Display)</label>
+                                            <input
+                                                type="text"
+                                                value={settings.bankName || ''}
+                                                onChange={(e) => updateSettings({ bankName: e.target.value })}
+                                                className="px-4 py-3 bg-black/20 border border-white/10 rounded-xl focus:ring-2 ring-primary/50 outline-none text-slate-200 font-medium transition-all focus:bg-black/40"
+                                                placeholder="Contoh: BSI a.n SchoolPro Academy"
+                                            />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -221,38 +253,40 @@ export function SettingsView() {
                     )}
 
                     {activeSection === 'teachers' && (
-                        <div className="bg-card rounded-xl p-6 border shadow-sm space-y-6">
-                            <h3 className="text-lg font-semibold flex items-center gap-2 border-b pb-2">
-                                <Users className="h-5 w-5 text-amber-500" />
+                        <div className="bg-slate-900/40 backdrop-blur-xl rounded-[2rem] p-8 border border-white/5 shadow-xl space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                            <h3 className="text-xl font-bold flex items-center gap-3 border-b border-white/10 pb-4 text-primary">
+                                <div className="p-2 bg-primary/10 rounded-lg">
+                                    <Users className="h-6 w-6 text-primary" />
+                                </div>
                                 Data Master Ustadz & Pengajar
                             </h3>
 
                             {/* Add Form */}
-                            <div className="flex gap-3 items-end bg-muted/20 p-4 rounded-lg border">
+                            <div className="flex gap-4 items-end bg-black/25 p-5 rounded-2xl border border-white/5">
                                 <div className="flex-1">
-                                    <label className="text-xs font-medium mb-1 block">Nama Lengkap</label>
+                                    <label className="text-xs font-bold text-slate-300 mb-1.5 block">Nama Lengkap</label>
                                     <input
                                         type="text"
                                         placeholder="Contoh: Ust. Abdullah, Lc."
                                         value={newTeacherName}
                                         onChange={(e) => setNewTeacherName(e.target.value)}
-                                        className="w-full px-3 py-2 bg-background border rounded-lg text-sm"
+                                        className="w-full px-4 py-2.5 bg-black/20 border border-white/10 rounded-xl focus:ring-2 ring-primary/50 outline-none text-slate-200 text-sm transition-all focus:bg-black/40"
                                     />
                                 </div>
                                 <div className="flex-1">
-                                    <label className="text-xs font-medium mb-1 block">Mapel Utama/Keahlian</label>
+                                    <label className="text-xs font-bold text-slate-300 mb-1.5 block">Mapel Utama/Keahlian</label>
                                     <input
                                         type="text"
                                         placeholder="Contoh: Fiqih / Tahfidz"
                                         value={newTeacherSubject}
                                         onChange={(e) => setNewTeacherSubject(e.target.value)}
-                                        className="w-full px-3 py-2 bg-background border rounded-lg text-sm"
+                                        className="w-full px-4 py-2.5 bg-black/20 border border-white/10 rounded-xl focus:ring-2 ring-primary/50 outline-none text-slate-200 text-sm transition-all focus:bg-black/40"
                                     />
                                 </div>
                                 <button
                                     onClick={handleAddTeacher}
                                     disabled={!newTeacherName}
-                                    className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 h-[38px]"
+                                    className="px-5 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:hover:bg-primary rounded-xl text-sm font-semibold transition-all flex items-center gap-2 h-[42px] shadow-lg shadow-primary/20"
                                 >
                                     <Plus className="h-4 w-4" />
                                     Tambah Data
@@ -260,24 +294,24 @@ export function SettingsView() {
                             </div>
 
                             {/* List */}
-                            <div className="border rounded-lg overflow-hidden">
+                            <div className="border border-white/5 rounded-2xl overflow-hidden bg-black/20">
                                 <table className="w-full text-sm text-left">
-                                    <thead className="bg-muted/50 border-b">
+                                    <thead className="bg-white/5 border-b border-white/5">
                                         <tr>
-                                            <th className="px-4 py-3 font-semibold text-muted-foreground">Nama Pengajar</th>
-                                            <th className="px-4 py-3 font-semibold text-muted-foreground">Mapel Utama</th>
-                                            <th className="px-4 py-3 font-semibold text-muted-foreground text-right">Aksi</th>
+                                            <th className="px-6 py-3.5 font-bold text-slate-300">Nama Pengajar</th>
+                                            <th className="px-6 py-3.5 font-bold text-slate-300">Mapel Utama</th>
+                                            <th className="px-6 py-3.5 font-bold text-slate-300 text-right">Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y">
+                                    <tbody className="divide-y divide-white/5">
                                         {teachers.map(teacher => (
-                                            <tr key={teacher.id} className="hover:bg-muted/20 group">
-                                                <td className="px-4 py-3 font-medium">{teacher.name}</td>
-                                                <td className="px-4 py-3 text-muted-foreground">{teacher.subject}</td>
-                                                <td className="px-4 py-3 text-right">
+                                            <tr key={teacher.id} className="hover:bg-white/5 transition-colors group">
+                                                <td className="px-6 py-3.5 font-medium text-slate-200">{teacher.name}</td>
+                                                <td className="px-6 py-3.5 text-slate-400">{teacher.subject}</td>
+                                                <td className="px-6 py-3.5 text-right">
                                                     <button
                                                         onClick={() => deleteTeacher(teacher.id)}
-                                                        className="p-1.5 text-destructive hover:bg-destructive/10 rounded transition-colors opacity-0 group-hover:opacity-100"
+                                                        className="p-2 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
                                                     >
                                                         <Trash className="h-4 w-4" />
                                                     </button>
@@ -286,7 +320,7 @@ export function SettingsView() {
                                         ))}
                                         {teachers.length === 0 && (
                                             <tr>
-                                                <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
+                                                <td colSpan={3} className="px-6 py-12 text-center text-slate-500 italic">
                                                     Belum ada data pengajar. Silakan tambah data baru.
                                                 </td>
                                             </tr>
